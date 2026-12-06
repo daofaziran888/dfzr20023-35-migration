@@ -28,4 +28,5 @@ class EntryPayload(BaseModel):
 
 class ActionPayload(BaseModel):
     action: str
+    operator: str | None = None
     remark: str | None = None

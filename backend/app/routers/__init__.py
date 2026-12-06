@@ -3,8 +3,9 @@ from __future__ import annotations
 
 from app.routers import resource
 from app.routers import cross_module
+from app.routers import handover
 
-ROUTERS = [resource, cross_module]
+ROUTERS = [resource, cross_module, handover]
 
 # Export resource router for backward compatibility
 router = resource.router

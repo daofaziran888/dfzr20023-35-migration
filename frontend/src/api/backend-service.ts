@@ -1,6 +1,8 @@
 import { request } from './client'
 import { moduleMeta } from '@/data/modules'
-import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
+import type {
+  ActionResult, EntryRow, HandoverBriefing, LegacyComparison, OverviewResult, PageResult,
+} from '@/data/types'
 
 export { moduleMeta }
 
@@ -38,12 +40,33 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  options: { operator?: string; remark?: string } = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, ...options }),
   })
   return await response.json()
+}
+
+export async function loadBriefing(legacyId: number): Promise<HandoverBriefing> {
+  const response = await request(`/api/handover/legacy/${legacyId}/briefing`)
+  if (!response.ok) throw new Error('班表交接结论读取失败')
+  const payload = await response.json()
+  return payload.briefing as HandoverBriefing
+}
+
+export async function loadComparison(legacyId: number): Promise<LegacyComparison> {
+  const response = await request(`/api/handover/legacy/${legacyId}/compare`)
+  if (!response.ok) throw new Error('旧班表原文对照读取失败')
+  return (await response.json()) as LegacyComparison
+}
+
+export async function migrateLegacy(legacyId: number): Promise<ActionResult> {
+  const response = await request(`/api/handover/legacy/${legacyId}/migrate`, { method: 'POST' })
+  const payload = await response.json()
+  if (!response.ok) throw new Error(payload.detail ?? '班表迁移失败')
+  return { ok: payload.ok, message: payload.message }
 }
 
 export async function downloadEntries(

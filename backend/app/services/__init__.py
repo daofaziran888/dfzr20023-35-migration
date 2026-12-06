@@ -11,11 +11,14 @@ from app.services.equip_maint import EquipMaintService
 from app.services.disease_ctrl import DiseaseCtrlService
 from app.services.env_observe import EnvObserveService
 from app.services.schedule import ScheduleService
+from app.services.schedule_legacy import ScheduleLegacyService
 from app.services.sale_contract import SaleContractService
 from app.services.ship_schedule import ShipScheduleService
 from app.services.env_assess import EnvAssessService
 from app.services.trace_link import TraceLinkService
 from app.services.patrol import PatrolService
+from app.services.handover import HandoverService
+from app.services.handover_report import HandoverReportService
 from app.services.feed_purchase import FeedPurchaseService
 from app.services.quality import QualityService
 from app.services.certificate import CertificateService
@@ -33,6 +36,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "disease_ctrl": DiseaseCtrlService(),
     "env_observe": EnvObserveService(),
     "schedule": ScheduleService(),
+    "schedule_legacy": ScheduleLegacyService(),
+    "handover": HandoverService(),
+    "handover_report": HandoverReportService(),
     "sale_contract": SaleContractService(),
     "ship_schedule": ShipScheduleService(),
     "env_assess": EnvAssessService(),

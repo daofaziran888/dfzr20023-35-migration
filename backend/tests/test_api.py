@@ -20,6 +20,8 @@ class MarineRanchTests(unittest.TestCase):
         cls.tempdir = tempfile.TemporaryDirectory()
         db_path = str(Path(cls.tempdir.name) / "workbench.sqlite3")
         with patch.dict(os.environ, {"WORKBENCH_DB": db_path}):
+            from app.store import store
+            store.__init__()
             from app.main import app
             cls.client = TestClient(app)
 

@@ -283,3 +283,25 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* 排班交接协议：旧班表原文只读、迁移结论与逐行对照 */
+.handover-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.handover-briefing {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #eef4ea;
+  border-left: 3px solid var(--brand);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.legacy-block { margin: 0 0 6px; }
+.legacy-meta { color: var(--muted); font-size: 12px; margin: 2px 0; }
+.compare-modal { width: min(960px, 100%); }
+.raw-line { font-family: "IBM Plex Mono", monospace; white-space: pre; }
